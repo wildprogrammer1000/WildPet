@@ -1,0 +1,15 @@
+[package]
+name = "wildpet"
+version = "0.1.0"
+edition = "2021"
+description = "A desktop companion that keeps pace with your computer"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "macos-private-api", "image-png"] }
+tauri-plugin-autostart = "2"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1024" height="1024">
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#235050"/>
+  <g shape-rendering="crispEdges" fill="#350e2b">
+    <!-- Sprout -->
+    <path d="M27 20h10v4H27z"/>
+    <path d="M19 10h2V8h8v2h3v3h2v-2h3V9h8v2h2v7h-3v3h-8v6h-7v-6h-5v-2h-3v-2h-2z"/>
+    <path fill="#6caa3c" d="M22 11h6v2h2v2h5v-1h3v-2h6v5h-4v1h-7v7h-2v-7h-6v-2h-3z"/>
+    <path fill="#a5e94c" d="M22 11h6v2h2v3h-5v-2h-3zm16 1h6v2h-2v2h-6v-2h2z"/>
+    <!-- Ears, cheeks and chin -->
+    <path d="M10 35h2V24h2v-5h3v-2h5v2h3v2h3v2h9v-2h3v-2h3v-2h5v2h3v5h2v11h2v4h1v7h-2v4h-4v2h-6v2H21v-2h-6v-2h-4v-4H9v-7h1z"/>
+    <path fill="#fff7f4" d="M13 36h2V25h2v-4h5v2h3v2h3v1h9v-1h3v-2h3v-2h5v4h2v11h2v4h1v5h-2v3h-4v2h-6v1H23v-1h-5v-2h-4v-3h-2v-5h1z"/>
+    <path fill="#eecae6" d="M12 40h2v4h2v2h3v2h5v1h17v2H23v-1h-5v-2h-4v-3h-2z"/>
+    <path fill="#ff9b9d" d="M18 24h2v2h3v2h-3v2h-2zm29 0h-2v2h-3v2h3v2h2zM16 41h6v3h-6zm27 0h6v3h-6z"/>
+    <path d="M23 34h4v1h1v5h-1v1h-4v-1h-1v-5h1zm15 0h4v1h1v5h-1v1h-4v-1h-1v-5h1zm-10 7h2v1h2v-1h1v1h2v-1h2v2h-2v1h-2v-1h-1v1h-2v-1h-2z"/>
+    <path fill="#fff" d="M25 35h2v2h-2zm15 0h2v2h-2z"/>
+  </g>
+</svg>

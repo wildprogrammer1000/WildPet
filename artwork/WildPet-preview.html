@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WildPet · 고양이 애니메이션 미리보기</title>
+<style>
+* { box-sizing:border-box }
+:root { font: 15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif; color:#351e39; background:#fffbf2; font-variant-numeric:tabular-nums; }
+body { margin:0; }
+main { max-width:952px; padding:24px; margin:auto }
+header,.row,nav,h2, .opts { display:flex; align-items:center; gap:9px }
+header,.row { justify-content:space-between; flex-wrap:wrap }
+header { margin-bottom:18px }
+h1 { font: 900 30px/1.2 ui-rounded,system-ui,sans-serif; margin:0; letter-spacing:-1.5px }
+h1 small { font:600 14px/1.3 system-ui; letter-spacing:-.5px; color:#786877; margin-left:10px }
+button,select { color:inherit; font:inherit; font-weight:650; font-size:14px; border:1px solid #d9ced5; border-radius:10px; background:#fff; padding:9px 13px; cursor:pointer }
+select { padding:8px 10px }
+button:hover,select:hover { border-color:#6a426f }
+button[aria-pressed=true] { color:white; background:#42264a; border-color:#42264a }
+#cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; --sprite:260px }
+article { background:var(--bg); border:2px solid #39213a; border-radius:20px; padding:12px 0 16px; box-shadow:0 3px #39213a; position:relative }
+article:nth-child(1) { --bg:#daf5d7 }
+article:nth-child(2) { --bg:#e7deff }
+article:nth-child(3) { --bg:#ffe6b7 }
+article:nth-child(4) { --bg:#ffdfe3 }
+h2 { margin:0 14px; font-size:16px; gap:7px }
+h2 span { display:grid;place-items:center;color:white; background:#39213a; width:24px; height:24px; font:bold 15px monospace; border-radius:7px }
+canvas { image-rendering:pixelated; display:block; width:min(100%,var(--sprite)); margin:0 auto }
+.flip canvas { transform:scaleX(-1) }
+footer { padding:20px 22px; margin-top:20px; border:1px solid #dfd4ce; border-radius:18px; background:white }
+label { font-weight:700 }
+.meters {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.settings {margin-bottom:14px}
+.settings label {display:flex;align-items:center;gap:8px;font-size:14px}
+.meters strong { display:inline-block; min-width:56px; color:#864ccc; font-size:19px; margin-left:5px }
+input { accent-color:#75449c; display:block; width:100%; margin:9px 0 16px; cursor:pointer }
+#rate { font-weight:bold; color:#41654c }
+#rate.busy { color:#c9451a }
+.note { color:#7b6974; font-size:13px }
+@media(max-width:640px) {
+ main { padding:14px }
+ h1 {font-size:26px}
+ header {gap:12px; margin-bottom:12px}
+ #cards {gap:9px}
+ article {border-radius:14px; padding:8px 0 10px}
+ h2 {font-size:14px; margin:0 8px}
+ h2 span {width:20px; height:20px; font-size:12px}
+ footer {padding:14px}
+ button,select {font-size:13px;padding:8px}
+ .row {font-size:13px}
+ .opts,nav {gap:6px}
+ .settings label {font-size:12px;gap:5px}
+ .meters {gap:10px}
+ .meters strong {display:block;font-size:16px;margin:2px 0 0}
+}
+</style>
+<main>
+  <header>
+    <h1>WildPet <small>캐릭터 미리보기</small></h1>
+    <div class="opts">
+      <select id="size" aria-label="펫 크기">
+        <option value="50">50%</option><option value="75">75%</option><option value="100">100%</option>
+        <option value="125" selected>125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option>
+      </select>
+      <button id="mirror" aria-pressed="false">↔ 좌우 반전</button>
+      <button id="pause">Ⅱ 일시정지</button>
+    </div>
+  </header>
+  <div id="cards"></div>
+  <footer>
+    <div class="row settings">
+      <label>반응 기준 <select id="source"></select></label>
+      <label>최고 속도 <select id="limit"></select></label>
+      <span id="rate"></span>
+    </div>
+    <div class="meters">
+      <label>CPU 사용률 <strong id="cpuMeter"></strong>
+        <input type="range" min="0" max="100" value="15" id="cpu">
+      </label>
+      <label>메모리 사용률 <strong id="meter"></strong>
+        <input type="range" min="0" max="100" value="25" id="memory">
+      </label>
+    </div>
+    <div class="row">
+      <nav aria-label="동작 선택">
+        <button data-mode="auto" aria-pressed="true">자동 반복</button>
+        <button data-mode="35" aria-pressed="false">일반</button>
+        <button data-mode="95" aria-pressed="false">열혈</button>
+      </nav>
+      <span class="note">모의 수치 · 선택한 기준이 75% 이상이면 열혈 모드</span>
+    </div>
+  </footer>
+</main>
+<script>(function(){var e={"#":`#2e102c`,w:`#fffaff`,s:`#b585ac`,y:`#ffe337`,g:`#ffb817`,o:`#e88522`,n:`#161342`,b:`#2350c9`,c:`#348fff`,h:`#77cdff`,p:`#ff9ca4`,r:`#ff858f`},t={새싹이:{x:56,y:42,gap:5,smile:2,snarl:4,calm:[`..###..`,`.#####.`,`####ww#`,`####ww#`,`#######`,`.#####.`,`..###..`],fierce:[`##........`,`.####.....`,`.######..#`,`.#########`,`.####ww##.`,`.####ww#..`,`..#####...`,`...###....`]},코디:{x:56,y:39,gap:3,smile:4,snarl:6,calm:[`....######..`,`...#ggg####.`,`..#ggy##ww#.`,`.#gyy###ww##`,`.#yyy######o`,`#yyyy######o`,`#yyyy######o`,`#yyyy#####g#`,`.#yyyy####g#`,`.#yyyyy####.`,`..#yyyyyy#..`,`...######...`],fierce:[`##..........`,`####........`,`#######.....`,`#gg######..#`,`#yyyg#######`,`#yyyy###yg#.`,`#yyyy###yy#.`,`.#yyy####g#.`,`..#yyyyy##..`,`...#####....`]},치즈:{x:58,y:46,gap:3,smile:2,snarl:3,calm:[`##########`,`##########`,`....#####.`],fierce:[`##.........`,`#####......`,`.#######..#`,`.##########`,`..########.`,`...######..`]},모카:{x:57,y:37,gap:3,smile:3,snarl:5,calm:[`....#####..`,`...#bwwnn#.`,`..#cbwwnnn#`,`.#ccnnnnnn#`,`##ccnnnnnn#`,`.#hccnnnnb#`,`.#hcccbbb#.`,`..#hhccc#..`,`...#####...`],fierce:[`##..........`,`.####.......`,`.########...`,`.#bb#######.`,`.#ccb###ww##`,`.#ccb###ww#.`,`.#hcccbnn#..`,`..#hhccc#...`,`...#####....`]}},n=[`..#######..`,`.##swwws##.`,`##wswwwsw##`,`#wwswwwsww#`,`###########`],r=[`#..#..#`,`##.#.##`,`.##.##.`],i=[`.pppp.`,`pppppp`,`ppprpp`,`.pppp.`];function a(a,o,s,c){let l=t[o],{x:u,y:d,gap:f}=l;function p(t,n,r,i=!1){for(let[o,s]of t.entries())for(let t=0;t<s.length;t++){let c=e[s[t]];c&&a(c,n+(i?s.length-1-t:t),r+o,1,1)}}let m=s?l.fierce:l.calm,h=m[0].length,g=d-Math.floor(m.length/2);o===`새싹이`&&(p(i,u-17,d+2),p(i,u+11,d+1,!0)),c?(a(e[`#`],u-f-h+2,d+1,h-3,1),a(e[`#`],u+f+2,d,h-3,1)):(p(m,u-f-h,g),p(m,u+f+1,g-1,!0)),s?p(n,u-5,d+l.snarl):p(r,u-3,d+l.smile)}var o={higher:`CPU와 메모리 중 높은 값`,cpu:`CPU`,memory:`메모리`},s=[8,12,16];function c(e,t){return t===`higher`?Math.max(e.cpu,e.memory):e[t]}function l(e,t=12){let n=Math.max(0,Math.min(100,e))/100;return .8+(t-.8)*n**2}function u(e){return Math.min(60,Math.max(8,Math.ceil(e*4)))}function d(e,t,...n){let r=n.filter((e,t)=>t%2),i=Math.max(...r);for(let a=Math.min(...r);a<i;a++){let r=[];for(let e=0;e<n.length;e+=2){let t=(e+2)%n.length,i=n[e],o=n[e+1],s=n[t+1];o>a!=s>a&&r.push(Math.round(i+(a+.5-o)*(n[t]-i)/(s-o)))}r.sort((e,t)=>e-t);for(let n=1;n<r.length;n+=2)e(t,r[n-1],a,r[n]-r[n-1],1)}}var f=[`새싹이`,`코디`,`치즈`,`모카`],p=`#32152e`,m=`#fff5d9`,h=`#fffafa`,g=`#ff999f`,_=`#82495a`,v=`#ffb254`,y=`#db6039`,b=`#48334d`,x=`#c78af3`;function S(e,t,n,r,i){let o=f.indexOf(t),s=i>=75,c=r+o*470,l=Math.sin(n),u=(c+780)%(3300+o*240)<125,S=Math.abs(Math.cos(n))>.85,C=+!!S+Math.round(Math.sin(c/530)*.65),w=Math.round(Math.sin(c/(s?195:360))*3),T=[h,b,v,m][o],E=[`#edcfeb`,`#332039`,`#ec8042`,`#e2b6ab`][o],D=0,O=(t,n,r,i,a)=>e(t,n,r+D,i,a),k=(e,...t)=>d(O,e,...t);function A(e,...t){d((e,t,n,r)=>{O(p,t-1,n-2,r+2,5),O(p,t-2,n-1,r+4,3)},p,...t),k(e,...t)}if(s){let e=Math.floor(c/80),t=Math.round((i-75)*.34),n=(n,r,i)=>{let a=(e+i)*Math.PI/5,o=r-t+Math.round(Math.cos(a)*3),s=Math.round(Math.sin(a)*3);for(let e=0;e<3;e++){let t=o+e*7,r=11-e*2;k([`#ff4422`,`#ff8e17`,`#ffe442`][e],n-4,59,n-r,46,n-r+1,34+e*6,n-5,39+e*5,n-6,t+10,n+s,t,n+s-1,t+7,n+5,t+14,n+r,t+8,n+r-1,35+e*5,n+r+2,44+e*4,n+6,58)}let c=(e+i)%8;if(i===2||i===6){let e=i===2?-1:1,t=n+e*12,r=28+s;k(`#ff5121`,t,49,t-e*4,38,t+e*2,r,t+e,34,t+e*4,32,t+e*3,43),O(`#ff9d1c`,t,38,2,5),O(`#ff8520`,t+e*4,30-c*2,2,c<4?3:1)}O(c<4?`#ff9019`:`#ff4221`,n-8+s,r+7-c*2,2,c<5?4:2)};n(24,19,2),n(78,18,6),o===2&&(n(38,20,4),n(62,20,0))}if(o===3?(A(_,32,61,19,59,15,54,14,46,17,36,23,32+w,29,33+w,31,38+w,26,48,33,54),k(`#57324b`,15,47,21,52,26,47,32,52,31,60,19,58,15,53),k(`#ae6c6d`,17,42,19,36,24,33+w,27,34+w,21,38,20,42)):o===2?(A(v,32,60,22,59,17,53,16,44,19,36+w,24,33+w,29,34+w,31,38+w,27,45,29,52,35,56),k(y,17,43,19,39+w,26,40+w,28,44,22,42),k(y,17,49,17,46,26,46,26,50,21,48),k(y,20,56,18,53,26,51,29,55)):(A(T,35,60,26,60,20,56,18,51,18,45+w,21,42+w,25,42+w,27,45+w,24,50,26,54,35,54),k(E,19,50,21,53,26,56,35,56,35,60,26,59,21,56)),A(T,28,62,29,53,37,45,61,46,66,62),k(E,29,62,30,53,36,50,35,58,46,62),o===1&&k(h,44,62,47,52,58,51,58,62),D=C-[4,1,5,2][o],o===0){let e=Math.round(2*Math.sin(c/245)+l);A(`#6fbb41`,47,27,47,21,42,20,39+e,17,39+e,14,44+e,14,49,18,54+e,15,58+e,15,57+e,19,53,22,50,22,50,27),k(`#a6e650`,40+e,15,44+e,15,48,19,44,19,41+e,17),k(`#b8ef63`,51,20,54+e,16,57+e,16,55+e,19),O(`#e0f994`,41+e,15,3,1),A(h,28,42,32,34,34,25,37,23,40,24,45,28,60,28,66,24,69,24,72,28,73,35,76,42,76,49,71,54,64,56,41,56,33,53,28,48),k(`#edcfeb`,28,42,31,47,37,52,46,54,66,54,72,51,69,55,62,56,41,56,33,53,28,48),k(g,36,33,37,27,42,30),k(g,64,30,68,27,70,33)}else if(o===1){A(b,30,37,31,22,34,14,37,13,45,19,59,19,66,13,69,13,72,19,74,36,72,46,65,52,55,54,38,52,31,47),k(g,34,26,36,16,42,22),k(g,62,22,67,16,70,26),k(`#35203e`,31,39,39,47,47,49,43,53,34,50),k(h,43,52,50,46,55,37,58,37,62,44,69,48,64,52,54,54);for(let e of[36,66])O(m,e,45,5,1),O(m,e,48,4,1);let e=Math.round(Math.sin(n*2)*1.1);D+=e,A(x,29,34,31,28,36,23,44,19,58,19,67,23,72,28,74,35,70,35,67,29,61,25,55,23,46,23,39,26,34,31,33,35),O(`#f7d9ff`,44,19,14,1);for(let e of[24,73]){let t=e===24?13:8;A(`#9354c7`,e,34,e+3,30,e+t-2,30,e+t,34,e+t,42,e+t-3,45,e+3,45,e,42),O(x,e+1,33,t-3,9),O(`#edc4ff`,e+2,31,t-5,2)}O(h,27,37,7,2),O(h,30,34,1,8),D-=e}else if(o===2){A(v,26,59,25,51,29,44,37,39,41,38,42,34,46,32,51,33,59,33,66,32,70,33,71,37,76,42,78,48,76,55,69,60,36,61),k(`#f39347`,26,53,30,56,37,59,50,60,33,61,26,59),k(m,40,60,41,53,45,49,54,48,57,45,60,45,64,48,76,48,70,60);for(let e of[50,55,60])k(y,e,33,e+3,33,e+6,37,e+6,41,e+4,40,e+3,37);k(y,36,40,38,40,36,45,37,50,34,48,33,44),k(y,31,43,33,43,31,49,33,53,30,52,29,47),k(`#f58c51`,42,37,44,34,48,35,47,37),O(m,41,49,5,2)}else A(m,26,36,31,32,30,29,35,30,37,20,39,18,46,24,51,23,57,23,64,17,67,18,71,29,76,30,74,33,79,38,75,39,78,43,72,44,72,48,67,47,65,51,58,50,54,52,44,51,40,49,36,51,34,47,29,47,31,43,25,42,29,38),k(_,35,30,37,20,39,18,47,24,42,25,40,28),k(_,57,23,64,17,67,18,71,30,67,28,63,25),k(`#eea397`,38,26,39,21,43,25),k(`#eea397`,62,23,65,20,67,26),k(`#c08b7b`,40,36,47,31,52,31,56,28,60,29,66,32,71,37,68,43,64,45,55,46,46,44,41,41),k(`#e3ada0`,49,42,55,38,62,40,65,43,59,46,53,46),O(`#dbaca2`,36,38,5,1),O(`#dbaca2`,37,41,4,1),O(`#dbaca2`,69,38,5,1),O(`#dbaca2`,69,41,4,1),A(`#df3441`,36,50,45,52,58,52,53,55,46,55,48,60,41,56,34+Math.round(Math.cos(c/165)*1.5),59,37,54),O(`#ff7055`,38,51,4,3),O(`#fa694f`,44,53,5,1);a(O,t,s,u),D=0,O(p,39,60,40,3),O(`#ac72d3`,44,60,32,2);for(let e of[-1,1]){let t=e<0?39:51,n=Math.round(Math.max(0,e*l)*(s?4:3)),r=61-n;n>0&&O(`#f5cbff`,t+3,59,5,1),A(o===3?_:o===2?m:h,t,r-1,t+1,r-4,t+4,r-5,t+7,r-5,t+9,r-4,t+9,r-1,t+7,r,t+2,r),O(o===3?`#55324a`:`#e9c8cd`,t+3,r-2,1,2),O(o===3?`#55324a`:`#e9c8cd`,t+6,r-2,1,2),s&&n>=4&&e<0&&(O(p,33,r-2,1,3),O(p,34,r-4,1,2))}A(`#b478df`,61,60,69,50,71,49,85,49,85,51,80,61,61,61),k(`#dcaff5`,63,59,69,50,71,49,85,49,84,51,71,51,65,59),k(`#9059ba`,62,59,79,59,84,52,80,61,61,61),O(h,73,54,2,2),O(h,76,54,2,2),O(h,74,56,3,1),O(h,75,57,1,1);for(let e of[29,73])O(p,e-2,66,10,8),O(`#da7941`,e,67,6,5),O(`#ffac54`,e,69,5,3);A(`#f3a149`,24,64,25,63,79,63,80,64,80,67,24,67),O(`#ffcf70`,25,63,54,2),O(`#ffe293`,26,63,24,1),O(`#dd7340`,25,66,54,1),O(`#e48136`,29,65,6,1),O(`#ffde87`,66,64,9,1),S&&s&&O(`#ffeaf8`,75,55,1,1)}var C=[2,6];function w(e,t){let n=e/(2*Math.PI);return Math.round(n*48/C[+!!t])%48}function T(e,t,n){e.clearRect(0,0,160,140),e.drawImage(t,n%8*160,Math.floor(n/8)*140,160,140,0,0,160,140)}var E=document.querySelector(`#cards`),D=document.querySelector(`#memory`),O=document.querySelector(`#cpu`),k=document.querySelector(`#cpuMeter`),A=document.querySelector(`#source`),j=document.querySelector(`#limit`);for(let[e,t]of Object.entries(o))A.add(new Option(t,e));for(let e of s)j.add(new Option(`초당 `+e+`타`,String(e)));A.value=`higher`,j.value=`12`;var M=document.querySelector(`#meter`),N=document.querySelector(`#rate`),P=document.querySelector(`#pause`),F=document.querySelector(`#mirror`),I=document.querySelectorAll(`[data-mode]`),L=document.querySelector(`#size`),R=matchMedia(`(prefers-reduced-motion: reduce)`).matches,z=Array.from(document.querySelectorAll(`#sheets img`)),B=z.length?160:104,V=z.length?140:76,H=`auto`,U=R,W=0,G=0,K=0,q=performance.now(),J=0,Y=0,X=f.map((e,t)=>{let n=document.createElement(`article`),r=document.createElement(`h2`),i=document.createElement(`span`);i.textContent=String.fromCharCode(65+t),r.append(i,e);let a=document.createElement(`canvas`);a.width=B,a.height=V,a.setAttribute(`aria-label`,e+` 타자 애니메이션`),n.append(r,a),E.append(n);let o=a.getContext(`2d`);return n=>{if(z.length){let e=n>=75,r=w(G+t*1.4,e),i=z[t*2+Number(e)];T(o,i,r)}else o.clearRect(0,0,B,V),S((e,t,n,r,i)=>{o.fillStyle=e,o.fillRect(t,n,r,i)},e,G+t*1.4,K,n)}});function Z(){clearTimeout(Y);let e=performance.now(),t=U?0:Math.min(160,e-q);if(q=e,W+=t,H===`auto`){let e=(W-J)/9600;O.value=String(Math.round(55-45*Math.cos(4*Math.PI*e))),D.value=String(Math.round(61-36*Math.cos(2*Math.PI*e)))}let n=Number(D.value),r=Number(O.value),i=c({cpu:r,memory:n},A.value),a=l(i,Number(j.value));K+=t*(1+a/16),k.textContent=r+`%`,G+=t*Math.PI*a/1e3,M.textContent=n+`%`,N.textContent=(i>=75?`열혈`:`일반`)+` · 초당 `+a.toFixed(1)+`타`,N.classList.toggle(`busy`,i>=75),X.forEach(e=>e(i)),!U&&!document.hidden&&(Y=window.setTimeout(Z,1e3/Math.max(24,u(a))))}function Q(e){(H=e)===`auto`?J=W:H!==`manual`&&(D.value=O.value=H),I.forEach(e=>e.setAttribute(`aria-pressed`,String(H===e.dataset.mode))),Z()}function $(){P.textContent=U?`▶ 재생`:`Ⅱ 일시정지`,q=performance.now(),Z()}I.forEach(e=>e.onclick=()=>Q(e.dataset.mode)),D.oninput=O.oninput=()=>Q(`manual`),A.onchange=j.onchange=Z,F.onclick=()=>F.setAttribute(`aria-pressed`,String(E.classList.toggle(`flip`))),L.onchange=()=>E.style.setProperty(`--sprite`,(z.length?224:208)*Number(L.value)/100+`px`),P.onclick=()=>{U=!U,$()},document.addEventListener(`visibilitychange`,$),z.length?Promise.all(z.map(e=>e.decode())).then($):$()})();</script>
+</html>

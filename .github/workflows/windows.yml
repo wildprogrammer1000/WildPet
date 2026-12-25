@@ -1,0 +1,43 @@
+name: Windows installers
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, target: x86_64-pc-windows-msvc }
+          - { arch: arm64, target: aarch64-pc-windows-msvc }
+          - { arch: x86, target: i686-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: rustup target add ${{ matrix.target }}
+      - run: npm run tauri build -- --target ${{ matrix.target }} --bundles nsis
+      - name: Check executable architecture and collect installer
+        shell: pwsh
+        run: |
+          $root = "src-tauri/target/${{ matrix.target }}/release"
+          $bytes = [IO.File]::ReadAllBytes("$root/wildpet.exe")
+          $machine = [BitConverter]::ToUInt16($bytes, [BitConverter]::ToInt32($bytes, 60) + 4)
+          $expected = @{x64=0x8664; arm64=0xaa64; x86=0x14c}
+          if ($machine -ne $expected['${{ matrix.arch }}']) { throw 'Architecture mismatch' }
+          $file = @(Get-ChildItem "$root/bundle/nsis/*.exe")
+          if ($file.Count -ne 1) { throw 'Missing or ambiguous installer' }
+          Copy-Item $file[0].FullName WildPet-windows-${{ matrix.arch }}.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-${{ matrix.arch }}
+          path: WildPet-windows-${{ matrix.arch }}.exe
+          if-no-files-found: error
