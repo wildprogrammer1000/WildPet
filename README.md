@@ -11,7 +11,7 @@
 - Windows: [x64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x64.exe) · [ARM64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-arm64.exe) · [x86](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x86.exe)
 - macOS: [Apple Silicon](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-arm64.dmg) · [Intel](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-x86_64.dmg)
 
-Windows 설치 프로그램은 게시자 서명이 없고 Mac 앱은 임시 서명되었으며 Apple 공증을 받지 않았습니다. 실행이 차단될 수 있습니다. [체크섬](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/SHA256SUMS.txt)을 확인하세요.
+Apple Silicon과 Intel용 Mac 앱 모두 Developer ID 서명과 Apple 공증을 마쳤습니다. Windows 설치 프로그램은 게시자 서명이 없어 보안 경고가 나타날 수 있습니다. [체크섬](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/SHA256SUMS.txt)을 확인하세요.
 
 ## 사용법
 
@@ -58,6 +58,20 @@ macOS 투명 창을 위해 Tauri의 macOSPrivateApi를 사용합니다. Mac App 
 ## 배포 파일과 소개 페이지
 
 - Windows: [Actions](./.github/workflows/windows.yml)는 버전 태그 또는 수동 실행 시 MSVC 타깃 3종의 NSIS 설치 파일을 만듭니다. 앱의 PE 아키텍처를 검사한 뒤 아티팩트로 저장합니다.
-- Apple Silicon 빌드 머신: 위 macOS 앱 빌드 후 `rustup target add x86_64-apple-darwin`, `npm run tauri build -- --target x86_64-apple-darwin --bundles app`, `./scripts/package-mac.sh` 순서로 임시 서명 DMG 두 개를 생성합니다.
+- Apple Silicon 빌드 머신: 위 macOS 앱 빌드 후 `rustup target add x86_64-apple-darwin`, `npm run tauri build -- --target x86_64-apple-darwin --bundles app` 순서로 두 타깃을 빌드합니다. `./scripts/package-mac.sh`는 로컬 테스트용 임시 서명 전용입니다.
 - [소개 페이지](./web/): 루트에서 `npm run web:dev`로 개발하고 `npm run web:build`와 `npm run web:preview`로 배포본을 확인합니다. 앱의 캐릭터 시트와 타이핑 로직을 공유하며, 미리보기는 모의 부하를 사용합니다. [Galmuri](./web/public/LICENSE.txt)는 SIL OFL 1.1로 제공됩니다.
 - 설치 파일과 SHA256SUMS.txt를 GitHub Releases에 게시하고 링크를 확인한 뒤, [Nginx](./deploy/wildpet.conf)가 제공하는 경로에 `web/dist/`의 내용만 배포합니다. 별도 앱 서버가 필요 없습니다.
+
+### macOS 직접 배포용 서명 및 공증
+
+Xcode에서 Apple 개발자 계정에 로그인하고 Apple Development 인증서와 해당 팀의 클라우드 Developer ID 서명 권한을 준비합니다. 인증서가 여러 개라면 `APPLE_DEVELOPMENT_IDENTITY`로 사용할 개발 인증서를 지정합니다. Python 3과 Xcode CLI가 필요합니다.
+
+```sh
+./scripts/notarize-mac.sh submit arm64
+./scripts/notarize-mac.sh submit x86_64
+# Apple 처리 완료 후 실행합니다. processing 상태라면 해당 export만 나중에 재시도합니다.
+./scripts/notarize-mac.sh export arm64
+./scripts/notarize-mac.sh export x86_64
+```
+
+Xcode가 앱에 Developer ID 서명을 적용하고 공증 티켓을 첨부합니다. 스크립트가 앱의 서명, 티켓, Gatekeeper 승인과 아키텍처를 확인한 뒤 `dist-release/notary/<arch>/`에 배포용 DMG를 생성합니다. 공증 대상은 DMG 안의 앱입니다. 다음 버전을 제출하기 전에는 이전 작업 디렉터리를 별도로 보관하세요.
