@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WildPet — 내 컴퓨터에 사는 타이핑 고양이</title>
+    <meta
+      name="description"
+      content="CPU와 메모리 사용량에 맞춰 타이핑하는 네 마리의 픽셀 고양이를 만나 보세요. Windows와 macOS에서 무료로 설치하세요."
+    />
+    <meta name="theme-color" content="#12132e" />
+    <link rel="icon" href="../artwork/icon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="download-icon" viewBox="0 0 24 24">
+        <path
+          d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.3-3.2-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.7-2.8 5.7-5.5 6 .5.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"
+        />
+      </symbol>
+    </svg>
+    <div class="sky">
+      <canvas id="landscape" aria-hidden="true"></canvas>
+      <header class="wrap">
+        <a href="#" class="brand"
+          ><img src="../artwork/icon.svg" width="38" height="38" alt="" />WildPet</a
+        >
+        <nav>
+          <a href="#download">다운로드</a><a href="#guide">설치 가이드</a
+          ><a class="git" href="https://github.com/wildprogrammer1000/WildPet"
+            ><svg><use href="#github" /></svg><span>GitHub</span></a
+          >
+        </nav>
+      </header>
+      <main class="wrap">
+        <div class="intro">
+          <h1>
+            내 컴퓨터에 사는<br /><strong>타이핑 고양이</strong>
+            <svg class="heart" viewBox="0 0 13 11" aria-hidden="true">
+              <path
+                fill="#ff89a9"
+                d="M1 1h1V0h3v1h1v1h1V1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"
+              />
+              <path fill="#ffd1d4" d="M2 2h2v1H3v1H2Z" />
+            </svg>
+          </h1>
+          <p>
+            CPU와 메모리 사용량에 맞춰 타닥타닥.<br />컴퓨터가 바빠질수록 고양이도 더 빨리 타이핑해요.
+          </p>
+          <a class="cta" href="#download"
+            ><svg><use href="#download-icon" /></svg>무료 다운로드</a
+          >
+          <span class="platform">Windows · macOS</span>
+        </div>
+        <div class="demo" role="group" aria-label="캐릭터 미리보기">
+          <button id="mode" aria-pressed="false"><span>열혈 모드</span><i></i></button>
+          <div class="stage">
+            <button class="arrow" id="prev" aria-label="이전 고양이">
+              <svg viewBox="0 0 16 16"><path d="M11 2 5 8l6 6" /></svg>
+            </button>
+            <canvas width="160" height="140" id="cat"></canvas>
+            <button class="arrow" id="next" aria-label="다음 고양이">
+              <svg viewBox="0 0 16 16"><path d="m5 2 6 6-6 6" /></svg>
+            </button>
+          </div>
+          <div class="name" aria-live="polite">새싹이</div>
+          <div id="choices"></div>
+        </div>
+      </main>
+    </div>
+    <section id="download" class="wrap">
+      <h2>다운로드 <small>v0.1.0</small></h2>
+      <p>내 컴퓨터의 운영체제와 프로세서에 맞는 파일을 선택하세요.</p>
+      <div class="cards">
+        <article>
+          <h3>
+            <svg viewBox="0 0 22 22" fill="#83c8ff">
+              <path d="M1 1h9v9H1zm11 0h9v9h-9zM1 12h9v9H1zm11 0h9v9h-9z" /></svg
+            >Windows
+          </h3>
+          <a
+            href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x64.exe"
+            >Intel / AMD 64비트 <span>x64</span><b>EXE</b><svg><use href="#download-icon" /></svg
+          ></a>
+          <a
+            href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-arm64.exe"
+            >ARM 64비트 <span>ARM64</span><b>EXE</b><svg><use href="#download-icon" /></svg
+          ></a>
+          <a
+            href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x86.exe"
+            >Intel / AMD 32비트 <span>x86</span><b>EXE</b><svg><use href="#download-icon" /></svg
+          ></a>
+        </article>
+        <article>
+          <h3>
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.1 0c.1 1.4-.5 2.9-1.3 3.9-.9 1-2.3 1.8-3.6 1.7-.2-1.4.5-2.9 1.3-3.8.9-1 2.4-1.7 3.6-1.8ZM21 8.2c-3.8 2.2-3.1 7.6.8 9.1-.5 1.4-1.2 2.7-2.1 4-1.1 1.5-2.1 2.7-3.8 2.6-1.5 0-2-1-4-1s-2.7 1-4.1 1c-1.6 0-2.8-1.5-3.8-3C1.2 17 .3 10.1 4.3 7.2c1.4-1.1 3.3-1.5 5.1-.8l2.6.9c1.1 0 2.7-1.4 4.9-1.2 1.6.1 3.1.7 4.1 2.1Z"
+              /></svg
+            >macOS
+          </h3>
+          <a
+            href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-arm64.dmg"
+            >Apple Silicon <span>M 시리즈</span><b>DMG</b><svg><use href="#download-icon" /></svg
+          ></a>
+          <a
+            href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-x86_64.dmg"
+            >Intel Mac <span>x86_64</span><b>DMG</b><svg><use href="#download-icon" /></svg
+          ></a>
+        </article>
+      </div>
+      <p class="note">
+        Windows는 게시자 서명이 없고, macOS는 임시 서명된 미공증 빌드예요. 처음 실행할 때 보안 경고가
+        나타날 수 있어요.
+        <a href="https://github.com/wildprogrammer1000/WildPet/releases/tag/v0.1.0"
+          >릴리스 및 SHA-256 확인 ↗</a
+        >
+      </p>
+    </section>
+    <section class="wrap" id="guide">
+      <h2>설치 가이드</h2>
+      <details open>
+        <summary>Windows 설치 방법</summary>
+        <ol>
+          <li>설정 → 시스템 → 정보에서 ‘시스템 종류’를 확인하세요.</li>
+          <li>
+            해당하는 EXE 파일을 내려받아 실행하고 설치 안내를 따르세요. WebView2가 없으면 설치 중 인터넷
+            연결이 필요해요.
+          </li>
+          <li>WildPet을 실행하면 화면 오른쪽 아래에 고양이가 나타나요.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>macOS 설치 방법</summary>
+        <ol>
+          <li>
+            Apple 메뉴 → 이 Mac에 관하여에서 칩이 Apple M 시리즈인지 Intel 프로세서인지 확인하세요.
+          </li>
+          <li>해당하는 DMG를 열고 WildPet을 Applications 폴더로 드래그하세요.</li>
+          <li>
+            응용 프로그램에서 WildPet을 실행하세요. Apple 공증을 받지 않아 실행이 차단될 수 있어요.
+            출처와 파일 무결성을 확인할 수 없다면 실행하지 마세요.
+            <a href="https://support.apple.com/ko-kr/guide/mac-help/mh40616/mac"
+              >Apple의 보안 경고 안내 ↗</a
+            >
+          </li>
+        </ol>
+      </details>
+      <details>
+        <summary>설치 파일이 원본과 같은지 어떻게 확인하나요?</summary>
+        <p>
+          다운로드 폴더에서 터미널을 열고 아래 명령을 실행하세요. 결과가
+          <a href="https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/SHA256SUMS.txt"
+            >SHA256SUMS.txt</a
+          >의 같은 파일명 옆 값과 일치하는지 확인하세요. 다르면 실행하지 마세요.
+        </p>
+        <p>Windows PowerShell <code>Get-FileHash .\WildPet-windows-*.exe -Algorithm SHA256</code></p>
+        <p>macOS 터미널 <code>shasum -a 256 WildPet-macos-*.dmg</code></p>
+      </details>
+      <details>
+        <summary>고양이와 타이핑 속도는 어떻게 바꾸나요?</summary>
+        <p>
+          고양이를 우클릭하면 캐릭터, 크기, 좌우 반전, 반응 기준과 최고 속도를 바꿀 수 있어요. 기본
+          설정은 CPU와 메모리 중 높은 사용률을 따르고, 보정된 사용률이 75% 이상이면 열혈 모드로 바뀌어요.
+          사용량은 내 컴퓨터에서만 처리해요.
+        </p>
+      </details>
+    </section>
+    <footer class="wrap">
+      <span>WildPet</span><a href="https://github.com/wildprogrammer1000/WildPet/issues">문제 신고 ↗</a>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

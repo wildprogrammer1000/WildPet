@@ -9,7 +9,10 @@
     "tauri": "tauri",
     "test": "node --test tests/*.test.mjs",
     "gallery": "node scripts/build-gallery.mjs",
-    "film": "node scripts/film.mjs && node scripts/build-gallery.mjs --film && node scripts/film-reel.mjs"
+    "film": "node scripts/film.mjs && node scripts/build-gallery.mjs --film && node scripts/film-reel.mjs",
+    "web:dev": "vite web --host 127.0.0.1 --port 1430 --strictPort",
+    "web:build": "vite build web",
+    "web:preview": "vite preview web --host 127.0.0.1 --port 1430 --strictPort"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.1",

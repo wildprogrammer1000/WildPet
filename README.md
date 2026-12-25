@@ -4,6 +4,15 @@
 
 노트북 앞에 앉은 도트 고양이 네 마리 중 한 마리를 골라 데스크톱에 띄울 수 있습니다. 기본적으로 CPU와 메모리 사용률 중 높은 값에 맞춰 타이핑이 빨라집니다. 선택한 기준의 보정된 사용률이 75% 이상이면 눈매가 날카로워지고 등 뒤에서 불꽃이 피어오릅니다.
 
+## 설치
+
+[소개 및 설치 가이드](https://wildpet.seungjuh.com/) · [v0.1.0 릴리스](https://github.com/wildprogrammer1000/WildPet/releases/tag/v0.1.0)
+
+- Windows: [x64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x64.exe) · [ARM64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-arm64.exe) · [x86](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x86.exe)
+- macOS: [Apple Silicon](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-arm64.dmg) · [Intel](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-x86_64.dmg)
+
+Windows 설치 프로그램은 게시자 서명이 없고 Mac 앱은 임시 서명되었으며 Apple 공증을 받지 않았습니다. 실행이 차단될 수 있습니다. [체크섬](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/SHA256SUMS.txt)을 확인하세요.
+
 ## 사용법
 
 - 고양이를 드래그해 옮기고, 마우스를 올려 CPU와 RAM 사용률을 확인합니다.
@@ -36,7 +45,7 @@ npm run tauri dev
 
 [캐릭터 목록](./src/characters.json)을 데스크톱 메뉴와 브라우저가 공유합니다. [프레임 재생기](./src/film.ts)는 선택한 고양이의 평상시·열혈 시트에서 각각 48장의 160×140 프레임을 읽습니다. 기본 표시 크기는 224×196이며 캐릭터를 바꿔도 타이핑 박자와 좌우 방향을 유지합니다.
 
-macOS 투명 창을 위해 Tauri의 macOSPrivateApi를 사용합니다. 이 빌드는 로컬 실행용이며 Mac App Store 제출용이 아닙니다.
+macOS 투명 창을 위해 Tauri의 macOSPrivateApi를 사용합니다. Mac App Store 제출용 빌드가 아닙니다.
 
 ## 시안 기반 프레임 애니메이션
 
@@ -45,3 +54,10 @@ macOS 투명 창을 위해 Tauri의 macOSPrivateApi를 사용합니다. 이 빌�
 - Node.js 22.18 이상과 FFmpeg(FFV1, libx264)가 있으면 `npm run film`으로 다시 생성할 수 있습니다.
 - [원본 시안](./artwork/frames/concepts.png)에서 분리한 캐릭터를 부위별로 움직여 투명 배경의 무손실 MKV 8개(각 2초, 24fps)를 만듭니다. 영상을 디코딩해 색상과 투명도가 일치하는지 확인한 후 160×140 프레임을 8열 6행 PNG로 추출합니다.
 - 미리보기와 [MP4](./artwork/WildPet-frames.mp4), [GIF](./artwork/WildPet-frames.gif)는 이 PNG에서 프레임을 읽습니다. 선택한 사용률 75%에서 시트를 전환하며, 좌우 앞발의 타이핑 순서는 유지합니다.
+
+## 배포 파일과 소개 페이지
+
+- Windows: [Actions](./.github/workflows/windows.yml)는 버전 태그 또는 수동 실행 시 MSVC 타깃 3종의 NSIS 설치 파일을 만듭니다. 앱의 PE 아키텍처를 검사한 뒤 아티팩트로 저장합니다.
+- Apple Silicon 빌드 머신: 위 macOS 앱 빌드 후 `rustup target add x86_64-apple-darwin`, `npm run tauri build -- --target x86_64-apple-darwin --bundles app`, `./scripts/package-mac.sh` 순서로 임시 서명 DMG 두 개를 생성합니다.
+- [소개 페이지](./web/): 루트에서 `npm run web:dev`로 개발하고 `npm run web:build`와 `npm run web:preview`로 배포본을 확인합니다. 앱의 캐릭터 시트와 타이핑 로직을 공유하며, 미리보기는 모의 부하를 사용합니다. [Galmuri](./web/public/LICENSE.txt)는 SIL OFL 1.1로 제공됩니다.
+- 설치 파일과 SHA256SUMS.txt를 GitHub Releases에 게시하고 링크를 확인한 뒤, [Nginx](./deploy/wildpet.conf)가 제공하는 경로에 `web/dist/`의 내용만 배포합니다. 별도 앱 서버가 필요 없습니다.
