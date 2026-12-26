@@ -6,12 +6,12 @@
 
 ## 설치
 
-[소개 및 설치 가이드](https://wildpet.seungjuh.com/) · [v0.1.0 릴리스](https://github.com/wildprogrammer1000/WildPet/releases/tag/v0.1.0)
+[소개 및 설치 가이드](https://wildpet.seungjuh.com/) · [v0.1.1 릴리스](https://github.com/wildprogrammer1000/WildPet/releases/tag/v0.1.1)
 
-- Windows: [x64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x64.exe) · [ARM64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-arm64.exe) · [x86](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-windows-x86.exe)
-- macOS: [Apple Silicon](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-arm64.dmg) · [Intel](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/WildPet-macos-x86_64.dmg)
+- Windows: [x64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/WildPet-windows-x64.exe) · [ARM64](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/WildPet-windows-arm64.exe) · [x86](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/WildPet-windows-x86.exe)
+- macOS: [Apple Silicon](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/WildPet-macos-arm64.dmg) · [Intel](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/WildPet-macos-x86_64.dmg)
 
-Apple Silicon과 Intel용 Mac 앱 모두 Developer ID 서명과 Apple 공증을 마쳤습니다. Windows 설치 프로그램은 게시자 서명이 없어 보안 경고가 나타날 수 있습니다. [체크섬](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.0/SHA256SUMS.txt)을 확인하세요.
+Apple Silicon과 Intel용 Mac 앱 모두 Developer ID 서명과 Apple 공증을 마쳤습니다. Windows 설치 프로그램은 게시자 서명이 없어 보안 경고가 나타날 수 있습니다. [체크섬](https://github.com/wildprogrammer1000/WildPet/releases/download/v0.1.1/SHA256SUMS.txt)을 확인하세요.
 
 ## 사용법
 
@@ -41,7 +41,7 @@ npm run tauri dev
 
 ## 동작
 
-[Rust](./src-tauri/src/monitor.rs)에서 sysinfo로 약 1초마다 CPU와 물리 메모리 사용률을 읽습니다. 외부 서버로 전송하지 않습니다. [타자 속도](./src/motion.ts)는 선택한 사용률을 완만하게 보정한 비율(0~1)을 사용해 초당 0.8 + (최고 속도 − 0.8) × 비율² 타로 정합니다.
+[Rust](./src-tauri/src/monitor.rs)에서 sysinfo로 약 1초마다 CPU와 물리 메모리 사용률을 읽습니다. 외부 서버로 전송하지 않습니다. 펫은 이전 보정값과 새 측정값의 차이를 상승 시 50%, 하락 시 25%씩 반영합니다. 처음 측정하거나 반응 기준을 바꾸면 새 측정값을 바로 사용합니다. [타자 속도](./src/motion.ts)는 선택한 사용률을 완만하게 보정한 비율(0~1)을 사용해 초당 0.8 + (최고 속도 − 0.8) × 비율² 타로 정합니다.
 
 [캐릭터 목록](./src/characters.json)을 데스크톱 메뉴와 브라우저가 공유합니다. [프레임 재생기](./src/film.ts)는 선택한 고양이의 평상시·열혈 시트에서 각각 48장의 160×140 프레임을 읽습니다. 기본 표시 크기는 224×196이며 캐릭터를 바꿔도 타이핑 박자와 좌우 방향을 유지합니다.
 
