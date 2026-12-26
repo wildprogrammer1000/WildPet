@@ -27,9 +27,9 @@ test('each speed preset increases monotonically with load and stays bounded', ()
   }
 })
 
-test('smoothing responds to changes without overshoot', () => {
+test('smoothing closes half the gap on rises and a quarter on falls', () => {
   assert.equal(smooth(50, 50), 50)
   assert.equal(smooth(74.99, 75), 75)
-  assert.ok(smooth(60, 80) > 60 && smooth(60, 80) < 80)
-  assert.ok(smooth(80, 60) > 60 && smooth(80, 60) < 80)
+  assert.equal(smooth(20, 80), 50)
+  assert.equal(smooth(80, 20), 65)
 })

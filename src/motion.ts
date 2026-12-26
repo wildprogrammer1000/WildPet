@@ -22,5 +22,5 @@ export function renderHz(rate: number) {
 
 export function smooth(previous: number, next: number) {
   if (Math.abs(next - previous) < 0.1) return next
-  return previous + (next - previous) * (next > previous ? 0.55 : 0.28)
+  return previous + (next - previous) * (next > previous ? 0.5 : 0.25)
 }
