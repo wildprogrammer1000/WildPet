@@ -75,12 +75,3 @@ npm run tauri dev
 ```
 
 실제 PC에 부하를 주지 않고 확인하려면 두 번째 명령 대신 `npm run dev`로 [브라우저 미리보기](http://127.0.0.1:1420/)를 실행합니다. 반응 기준을 CPU로 바꾸고 슬라이더를 74%에서 75%로 올리면 열혈 모드로 전환됩니다.
-
-<details>
-<summary>테스트와 빌드</summary>
-
-- `npm test` — 반응 곡선, 프레임 순서, 시트 크기와 픽셀 검증. FFmpeg가 없으면 원본 렌더링 검사는 건너뜁니다.
-- `cargo test --locked --manifest-path src-tauri/Cargo.toml` — 실제 시스템 측정, 설정 복원, 창 크기와 좌표 검증
-- `npm run build` — TypeScript 검사와 Vite 빌드
-
-</details>
